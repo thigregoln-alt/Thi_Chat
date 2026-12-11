@@ -62,7 +62,7 @@ window.THI = window.THI || {};
   /* ---------- Entrada do título ---------- */
   function heroIn() {
     const lines = $$(".hero__title .mask > *");
-    const rest = $$(".tag-card, .hero__lead, .hero__scroll, .header .logo, .header__right");
+    const rest = $$(".hero__foot, .header .logo, .header__right");
     if (reduced()) { gsap.set(lines.concat(rest), { clearProps: "all" }); return; }
     gsap.fromTo(lines, { yPercent: 110 }, { yPercent: 0, duration: 1.2, ease: "expo.out", stagger: 0.09, clearProps: "transform" });
     gsap.fromTo(rest, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 1, ease: "expo.out", stagger: 0.07, delay: 0.4, clearProps: "opacity,transform" });
@@ -118,7 +118,7 @@ window.THI = window.THI || {};
         scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true }
       }).scrollTrigger);
     });
-    triggers.push(gsap.to(".tag-card, .hero__lead", {
+    triggers.push(gsap.to(".hero__foot", {
       y: -80, opacity: 0, ease: "none",
       scrollTrigger: { trigger: "#hero", start: "30% top", end: "bottom top", scrub: true }
     }).scrollTrigger);
@@ -176,7 +176,7 @@ window.THI = window.THI || {};
     if (rafFn) gsap.ticker.remove(rafFn);
     rafFn = null;
     if (lenis) { lenis.destroy(); lenis = null; }
-    gsap.set(".hero__title .mask, .tag-card, .hero__lead, .frow > *, .join__title .mask > *, .join__form > *", { clearProps: "all" });
+    gsap.set(".hero__title .mask, .hero__foot, .frow > *, .join__title .mask > *, .join__form > *", { clearProps: "all" });
   }
 
   function scrollTo(target) {
