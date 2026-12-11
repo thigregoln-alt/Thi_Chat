@@ -53,9 +53,7 @@
   .hero { justify-content: flex-start; padding-top: calc(var(--header-h) + 8vh); }
   .hero__title { font-size: clamp(54px, 17vw, 96px); }
   .hero__l1 { margin-left: 0; } .hero__l2 { margin-left: 8%; } .hero__l3 { margin-left: 0; } .hero__l4 { margin-left: 8%; }
-  .hero__lead { position: static; margin-top: 30px; max-width: none; }
-  .tag-card { position: static; margin-top: 26px; width: 150px; }
-  .hero__scroll { display: none; }
+  .hero__foot-r { display: none; }
   .story__pin { padding-top: calc(var(--header-h) + 10px); }
   .story__steps li { font-size: 15px; padding: 10px 0; }
   .demo-msg { padding: 20px; }

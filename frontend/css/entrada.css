@@ -30,7 +30,7 @@
 
 /* ---------- HISTÓRIA (secção fixa) ---------- */
 .story__pin { min-height: 100vh; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(30px, 6vw, 110px); align-items: center; padding: calc(var(--header-h) + 20px) var(--pad) 60px; max-width: 1500px; margin: 0 auto; }
-.story__title { margin: 22px 0 36px; font-weight: 800; font-stretch: 100%; font-size: clamp(36px, 4.6vw, 78px); line-height: 0.92; letter-spacing: -0.04em; }
+.story__title { margin: 22px 0 36px; font-weight: 800; font-stretch: 100%; font-size: clamp(32px, min(4.6vw, 7.5svh), 78px); line-height: 0.92; letter-spacing: -0.04em; }
 .story__title em { font-size: 1.08em; color: var(--forest-2); }
 .story__title .w { display: inline-block; opacity: 0.14; }
 .story__steps { display: grid; border-top: 1.5px solid var(--ink); counter-reset: s; }
@@ -90,3 +90,24 @@
 .hero__l4 { margin-left: 18%; }
 .hero__l2 { margin-left: 20%; }
 .join__title em { font-size: 1em; }
+
+/* ---------- Ajuste ao tamanho do ecrã ----------
+   O título usa o MENOR entre a largura e a altura disponíveis,
+   para caber sempre inteiro, mesmo com o navegador baixo. */
+.hero { justify-content: flex-start; padding-bottom: 24px; }
+.hero__title { flex: 1; display: flex; flex-direction: column; justify-content: center;
+  font-size: clamp(44px, min(9.6vw, (100svh - var(--header-h) - 120px) / 3.75), 190px); }
+.hero__foot { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding-top: 16px; border-top: 1.5px solid var(--ink); font-size: 12px; font-weight: 800; letter-spacing: 0.06em; }
+.hero__foot .dots { margin: 0; }
+.hero__foot .dots i { width: 24px; height: 24px; }
+.hero__foot b { font-size: 15px; letter-spacing: -0.01em; }
+.hero__foot span { color: var(--muted); }
+.hero__foot-r { margin-left: auto; }
+
+/* Secção final: cabe no ecrã por baixo do cabeçalho */
+.join { min-height: 100vh; min-height: 100svh; padding-top: calc(var(--header-h) + 3vh); }
+.join__title { font-size: clamp(52px, min(11vw, 17svh), 200px); }
+.join__form { margin-top: 4vh; }
+/* Mais ar por cima das linhas em serifa, para o acento do À não tocar no FALA */
+.hero__title .mask:nth-child(2), .hero__title .mask:nth-child(4) { margin-top: 0.02em; }
+.hero__title { font-size: clamp(44px, min(9.4vw, (100svh - var(--header-h) - 120px) / 4.05), 186px); }
