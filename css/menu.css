@@ -1,0 +1,34 @@
+/* menu.css · menu de ecrã inteiro (verde-escuro) */
+.menu { position: fixed; inset: 0; z-index: 55; background: var(--forest); color: var(--paper); clip-path: circle(0% at calc(100% - 64px) 48px); visibility: hidden; }
+.menu.is-open { visibility: visible; }
+.menu__inner { height: 100%; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 6vw; padding: calc(var(--header-h) + 30px) var(--pad) var(--pad); overflow-y: auto; }
+.menu__links { align-self: center; border-top: 1px solid rgba(241,241,236,0.2); }
+.menu__links li { border-bottom: 1px solid rgba(241,241,236,0.2); overflow: hidden; }
+.menu__links a, .menu__links button { display: flex; align-items: baseline; gap: 22px; width: 100%; padding: 10px 0; text-align: left; }
+.menu__n { font-size: 13px; font-weight: 800; color: rgba(241,241,236,0.5); width: 28px; }
+.menu__roll { --fs: clamp(48px, 8.4vw, 132px); position: relative; display: block; height: calc(var(--fs) * 1.12); overflow: hidden; font-size: 0; color: transparent; line-height: 1.12; }
+.menu__roll::before, .menu__roll::after { content: attr(data-text); display: block; font-size: var(--fs); font-weight: 800; font-stretch: 100%; letter-spacing: -0.045em; color: var(--paper); transition: transform 0.6s var(--ease), color 0.3s; }
+.menu__roll::after { color: var(--lime); }
+.menu__links a:hover .menu__roll::before, .menu__links a:hover .menu__roll::after, .menu__links button:hover .menu__roll::before, .menu__links button:hover .menu__roll::after,
+.menu__links a:focus-visible .menu__roll::before, .menu__links a:focus-visible .menu__roll::after { transform: translateY(-100%); }
+.menu__links a.is-current .menu__n { color: var(--lime); }
+.menu__item-inner { display: block; }
+.menu__opts { align-self: end; display: grid; gap: 2px; }
+.menu__opts .label { color: rgba(241,241,236,0.5); margin-bottom: 10px; }
+.opt { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid rgba(241,241,236,0.15); font-size: 15px; cursor: pointer; }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.opt i { position: relative; width: 46px; height: 26px; border-radius: 13px; border: 2px solid rgba(241,241,236,0.6); flex: none; transition: background 0.3s, border-color 0.3s; }
+.opt i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--paper); transition: transform 0.45s var(--ease), background 0.3s; }
+.opt input:checked + i { background: var(--lime); border-color: var(--lime); }
+.opt input:checked + i::after { transform: translateX(20px); background: var(--ink); }
+.opt input:focus-visible + i { outline: 2px solid var(--lime); outline-offset: 3px; }
+.menu__conn { margin-top: 18px; font-size: 13px; color: rgba(241,241,236,0.65); line-height: 1.5; }
+.menu__conn b { color: var(--paper); }
+.menu__conn button { margin-top: 10px; text-decoration: underline; color: var(--lime); font-weight: 700; }
+/* Com o menu aberto, o cabeçalho fica claro sobre o verde */
+body.menu-open .header .logo { color: var(--paper); }
+body.menu-open .btn-square { border-color: var(--lime); background: transparent; color: var(--lime); }
+body.menu-open .header__center { color: var(--paper); }
+body.menu-open #header-cta { opacity: 0; pointer-events: none; }
+body.menu-open .btn-square:hover, body.menu-open .btn-square:focus-visible { color: var(--ink); }
+body.menu-open .header::before { opacity: 0; }

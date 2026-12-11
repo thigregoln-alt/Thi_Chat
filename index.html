@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F1F1EC">
+  <title>THI chat</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/buttons.css">
+  <link rel="stylesheet" href="css/entrada.css">
+  <link rel="stylesheet" href="css/chat.css">
+  <link rel="stylesheet" href="css/privacidade.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="is-loading">
+
+  <!-- Ícones usados no site -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 15h9M12 9h9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></symbol>
+    <symbol id="i-reply" viewBox="0 0 24 24"><path d="M10 6 4 12l6 6M4 12h10a6 6 0 0 1 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 14a4 4 0 0 0 7 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="10" r="1.1" fill="currentColor"/><circle cx="15" cy="10" r="1.1" fill="currentColor"/></symbol>
+  </defs></svg>
+
+  <canvas id="bg" class="bg" aria-hidden="true"></canvas>
+
+  <!-- Cortina da transição entre páginas -->
+  <div class="curtain" id="curtain" aria-hidden="true">
+    <div class="curtain__panel curtain__panel--dark"></div>
+    <div class="curtain__panel curtain__panel--lime"></div>
+    <div class="curtain__word"><span class="logo"><span class="logo__a">THI</span><span class="logo__b">CHAT</span></span></div>
+  </div>
+
+  <!-- Abertura -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__logo logo logo--xl"><span class="logo__a">THI</span><span class="logo__b">CHAT</span></div>
+    <div class="intro__count"><span id="intro-count">0</span>%</div>
+  </div>
+
+  <!-- Cabeçalho fixo (igual em todas as páginas) -->
+  <header class="header" id="header">
+    <a href="#/" class="logo" aria-label="THI chat, início"><span class="logo__a">THI</span><span class="logo__b">CHAT</span></a>
+    <div class="header__center" id="header-center"></div>
+    <div class="header__right">
+      <a href="#entrar" class="btn btn--lime" id="header-cta" data-scrollto><span class="btn__roll" data-text="ENTRAR">ENTRAR</span></a>
+      <button class="btn-square" id="menu-open" aria-label="Abrir menu" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </header>
+
+  <!-- ===================================================================
+       PÁGINA 1 · ENTRADA
+       =================================================================== -->
+  <main class="page page--entrada" id="page-entrada" data-page="entrada">
+
+    <section class="hero" id="hero">
+      <h1 class="hero__title">
+        <span class="mask"><span class="hero__l1">FALA</span></span>
+        <span class="mask"><em class="hero__l2">à vontade.</em></span>
+        <span class="mask"><span class="hero__l3">O RESTO</span></span>
+        <span class="mask"><em class="hero__l4">fica connosco.</em></span>
+      </h1>
+
+      <aside class="tag-card" id="online-card">
+        <span class="tag-card__label">ONLINE AGORA</span>
+        <div class="tag-card__body">
+          <div class="dots"><i style="--c:#11261C"></i><i style="--c:#3F6B52"></i><i style="--c:#8FB39A"></i><i style="--c:#D4FF00"></i></div>
+          <b>4 pessoas</b>
+          <span>no #geral</span>
+        </div>
+        <div class="tag-card__foot">PROJETO FINAL<br>PYTHON · ATEC</div>
+      </aside>
+
+      <p class="hero__lead">Um chat para várias pessoas ao mesmo tempo. O servidor lê cada mensagem e trava dados pessoais antes de chegarem a alguém.</p>
+      <div class="hero__scroll"><span>DESLIZA</span><i></i></div>
+    </section>
+
+    <!-- Secção fixa: uma mensagem a ser travada -->
+    <section class="story" id="story">
+      <div class="story__pin">
+        <div class="story__left">
+          <span class="label">01 — COMO PROTEGE</span>
+          <h2 class="story__title"><span class="g">CADA MENSAGEM</span> <em>passa pelo servidor</em> <span class="g">ANTES DE CHEGAR.</span></h2>
+          <ol class="story__steps" id="story-steps">
+            <li>Escreves a mensagem</li>
+            <li>O servidor procura dados pessoais</li>
+            <li>Encontrou um email: não é enviada</li>
+            <li>Só tu recebes o aviso</li>
+          </ol>
+        </div>
+        <div class="story__right">
+          <div class="demo-msg" id="demo-msg">
+            <span class="demo-msg__who">TU · #GERAL</span>
+            <p class="demo-msg__text"><span id="demo-typed"></span><span class="demo-msg__caret"></span></p>
+          </div>
+          <div class="demo-block" id="demo-block">
+            <b>BLOQUEADO</b>
+            <span>A tua mensagem tem um email. Não foi enviada.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lista editorial: o que faz -->
+    <section class="features" id="features">
+      <span class="label">02 — O QUE FAZ</span>
+      <ul class="flist">
+        <li class="frow"><span class="frow__n">01</span><span class="frow__t">CONVERSA COM TODOS</span><em class="frow__d">Uma thread por pessoa. Ninguém espera.</em></li>
+        <li class="frow"><span class="frow__n">02</span><span class="frow__t">MENSAGENS DIRETAS</span><em class="frow__d"><code>/msg Ana olá</code> só a Ana vê.</em></li>
+        <li class="frow"><span class="frow__n">03</span><span class="frow__t">DADOS PESSOAIS TRAVADOS</span><em class="frow__d">Email, telefone, IP, nome, data, cartão.</em></li>
+        <li class="frow"><span class="frow__n">04</span><span class="frow__t">TUDO REGISTADO</span><em class="frow__d">Entradas, saídas e bloqueios no log.</em></li>
+      </ul>
+    </section>
+
+    <!-- Entrar -->
+    <section class="join" id="entrar">
+      <h2 class="join__title"><span class="mask"><span>ENTRA NA</span></span><span class="mask"><em>conversa.</em></span></h2>
+      <form class="join__form" id="join-form" novalidate>
+        <label class="field">
+          <span class="field__label">O TEU NOME</span>
+          <input class="field__input" id="join-name" type="text" maxlength="20" autocomplete="nickname" placeholder="ex.: Thiago" required>
+          <span class="field__line"></span>
+          <span class="field__msg" aria-live="polite"></span>
+        </label>
+        <label class="field field--small">
+          <span class="field__label">SERVIDOR</span>
+          <input class="field__input" id="join-server" type="text" value="127.0.0.1:5000" autocomplete="off">
+          <span class="field__line"></span>
+          <span class="field__msg" aria-live="polite"></span>
+        </label>
+        <button class="btn btn--lime btn--big" type="submit" id="join-submit"><span class="btn__roll" data-text="ENTRAR NO CHAT">ENTRAR NO CHAT</span><svg class="btn__icon"><use href="#i-arrow"/></svg></button>
+        <p class="join__note">Modo demonstração: nesta fase o servidor é simulado no navegador.</p>
+      </form>
+      <footer class="footer"><span>THI CHAT</span><span>Projeto final de Python · ATEC Palmela</span></footer>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       PÁGINA 2 · CHAT
+       =================================================================== -->
+  <main class="page page--chat" id="page-chat" data-page="chat" hidden>
+    <aside class="side" id="side">
+      <label class="side__search">
+        <svg><use href="#i-search"/></svg>
+        <input id="search" type="search" placeholder="PROCURAR" autocomplete="off" aria-label="Procurar conversas e mensagens">
+        <kbd>/</kbd>
+      </label>
+      <div class="side__block">
+        <div class="side__head"><span class="label">CANAL</span></div>
+        <ul id="list-channels"></ul>
+      </div>
+      <div class="side__block side__block--dms">
+        <div class="side__head"><span class="label">DIRETAS</span><span class="label" id="dm-count"></span></div>
+        <ul id="list-dms"></ul>
+      </div>
+      <div class="side__me" id="side-me"></div>
+    </aside>
+
+    <section class="room" id="room">
+      <header class="room__head">
+        <div>
+          <span class="label" id="room-kind">CANAL</span>
+          <h2 class="room__title" id="room-title">#geral</h2>
+        </div>
+        <span class="room__sub" id="room-sub"></span>
+      </header>
+      <div class="messages" id="messages"><div class="messages__inner" id="messages-inner"></div></div>
+      <footer class="composer">
+        <div class="composer__extra" id="composer-extra" hidden></div>
+        <div class="composer__box" id="composer-box">
+          <textarea id="composer-input" rows="1" maxlength="500" placeholder="Escreve para #geral" aria-label="Mensagem"></textarea>
+          <button class="send" id="send" aria-label="Enviar" disabled><svg><use href="#i-send"/></svg></button>
+        </div>
+        <p class="composer__hint"><b>Enter</b> envia · <code>/msg Nome texto</code> mensagem direta · <code>exit</code> sair</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       PÁGINA 3 · PRIVACIDADE
+       =================================================================== -->
+  <main class="page page--privacidade" id="page-privacidade" data-page="privacidade" hidden>
+    <div class="priv" id="priv"></div>
+  </main>
+
+  <!-- Menu de ecrã inteiro -->
+  <nav class="menu" id="menu" aria-hidden="true" aria-label="Menu">
+    <div class="menu__inner">
+      <ul class="menu__links">
+        <li><a href="#/chat" data-menu-link><span class="menu__n">01</span><span class="menu__roll" data-text="CONVERSAS">CONVERSAS</span></a></li>
+        <li><a href="#/privacidade" data-menu-link><span class="menu__n">02</span><span class="menu__roll" data-text="PRIVACIDADE">PRIVACIDADE</span></a></li>
+        <li><a href="#/" data-menu-link><span class="menu__n">03</span><span class="menu__roll" data-text="INÍCIO">INÍCIO</span></a></li>
+        <li class="menu__exit"><button id="menu-exit" data-menu-link><span class="menu__n">04</span><span class="menu__roll" data-text="SAIR">SAIR</span></button></li>
+      </ul>
+      <div class="menu__opts">
+        <span class="label">OPÇÕES</span>
+        <label class="opt"><span>Som nos avisos</span><input type="checkbox" data-opt="sound"><i></i></label>
+        <label class="opt"><span>Avisos no ecrã</span><input type="checkbox" data-opt="toasts"><i></i></label>
+        <label class="opt"><span>Pré-aviso de dados pessoais</span><input type="checkbox" data-opt="prewarn"><i></i></label>
+        <label class="opt"><span>Esconder dados bloqueados</span><input type="checkbox" data-opt="redact"><i></i></label>
+        <label class="opt"><span>Mostrar entradas e saídas</span><input type="checkbox" data-opt="showSystem"><i></i></label>
+        <label class="opt"><span>Movimento reduzido</span><input type="checkbox" data-opt="motion"><i></i></label>
+        <div class="menu__conn" id="menu-conn"></div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div class="modal-root" id="modal-root"></div>
+
+  <!-- Bibliotecas (locais, funcionam sem internet) -->
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
+  <!-- Ligação ao "servidor" (hoje simulado) -->
+  <script src="js/bridge/protocol.js"></script>
+  <script src="js/data/mock-data.js"></script>
+  <script src="js/bridge/mock-transport.js"></script>
+  <script src="js/bridge/connection.js"></script>
+  <!-- Interface -->
+  <script src="js/state.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/entrada.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/privacidade.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
